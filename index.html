@@ -1078,7 +1078,7 @@ const CONFIG = {
       if (IH.ready) return Promise.resolve();
       if (job) return job;
       job = new Promise(function (res, rej) {
-        var srcs = ["adp.js?v=2", "adp.js"], k = 0;
+        var srcs = ["adp.js?v=3", "adp.js"], k = 0;
         (function next() {
           var sc = document.createElement("script"); sc.src = srcs[k]; sc.async = true;
           function fail() { if (sc.parentNode) sc.parentNode.removeChild(sc); if (++k < srcs.length) next(); else { job = null; rej(); } }
