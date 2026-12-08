@@ -124,7 +124,7 @@ button, input, select, textarea { font-family: inherit; }
 .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .l { font-weight: 700; font-size: 15px; line-height: 1.6; }
 .optional { color: var(--muted); font-weight: 400; }
-input[type="text"], select, textarea {
+input[type="text"], input[type="tel"], select, textarea {
   width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line);
   background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.5;
 }
@@ -151,7 +151,6 @@ input.prev::placeholder { direction: rtl; text-align: center; }
 select.num-sel { width: 96px; min-height: 46px; padding-inline: 12px 8px; font-variant-numeric: tabular-nums; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pair input { min-width: 0; }
-#f-code::placeholder { direction: rtl; }
 .check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.7; min-height: 44px; padding-block: 8px; }
 .check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
 .creative { text-decoration: none; color: var(--ink); }
@@ -222,10 +221,6 @@ body.locked { overflow: hidden; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .bar .status { flex: 1 1 100%; }
 .bar .btn.primary { flex: 1 1 auto; min-height: 52px; font-size: 17px; }
-.eduba-bar { flex: none; width: 52px; height: 52px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; padding: 0; }
-.eduba-bar svg { width: 26px; height: 26px; }
-.eduba-bar .tab, .eduba-fab .tab { fill: var(--ink); }
-.eduba-bar .wedge, .eduba-fab .wedge { fill: var(--accent); }
 .status { font-size: 14px; font-weight: 700; line-height: 1.7; color: var(--accent); }
 .status:empty { display: none; }
 
@@ -242,38 +237,7 @@ body.locked { overflow: hidden; }
 .fine { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .fine a { color: var(--ink); font-weight: 700; }
 
-/* Eduba */
-.eduba-fab { position: fixed; z-index: 20; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 16px; border: 1.5px solid var(--line); cursor: pointer;
-  background: var(--surface); box-shadow: 0 10px 24px -12px rgba(16,21,28,0.5); display: grid; place-items: center; padding: 0; }
-.eduba-fab svg { width: 26px; height: 26px; }
-.eduba-tip { position: absolute; z-index: 6; left: 16px; bottom: calc(100% + 8px); max-width: calc(100% - 32px); background: var(--surface); color: var(--ink);
-  border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: start; box-shadow: 0 8px 20px -12px rgba(16,21,28,0.5); }
-.eduba { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; margin-inline: auto; width: min(480px, 100%);
-  max-height: min(78vh, 640px); display: flex; flex-direction: column; background: var(--surface); color: var(--ink);
-  border: 1.5px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -18px 40px -20px rgba(16,21,28,0.45); }
-.eduba-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1.5px solid var(--line); }
-.eduba-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.eduba-name strong { font-size: 18px; font-weight: 800; line-height: 1.5; }
-.eduba-name small { color: var(--muted); font-size: 13px; line-height: 1.6; }
-.eduba-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
-.eduba-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 16px; flex: 1; }
-.eduba-q { display: block; width: 100%; text-align: start; margin-bottom: 8px; padding: 12px 14px; min-height: 48px; border-radius: 12px;
-  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.6; cursor: pointer; }
-.eduba-a h3 { font-size: 17px; line-height: 1.6; margin-bottom: 10px; }
-.eduba-a p, .eduba-a li { color: var(--muted); font-size: 15px; line-height: 1.8; }
-.eduba-a ul, .eduba-a ol { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 6px; }
-.eduba-a li::marker { color: var(--accent); font-weight: 700; }
-.eduba-a .btn { margin-top: 12px; }
-.eduba-foot { padding: 10px 16px 14px; border-top: 1.5px solid var(--line); }
-.eduba-foot .btn { width: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  .eduba:not([hidden]) { animation: eduba-up 180ms ease-out; }
-  @keyframes eduba-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-}
-@media (min-width: 900px) {
-  .eduba { left: 24px; right: auto; bottom: 24px; margin: 0; border-radius: 20px; border-bottom: 1.5px solid var(--line); }
-  .eduba-fab { left: 24px; bottom: 24px; }
-}
+.icon-btn { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
 
 footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 20px 32px; color: var(--muted); font-size: 14px; line-height: 1.7; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
 
@@ -291,6 +255,7 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
 @media (min-width: 560px) {
   .fields { grid-template-columns: 1fr 1fr; }
   .field.full, .check.full { grid-column: 1 / -1; }
+  .fields > .field:not(.full) { justify-content: flex-end; }
   .group.fields { grid-template-columns: 1fr; }
   .results { grid-template-columns: 1fr 1fr; }
   .opt-row { font-size: 15.5px; }
@@ -304,7 +269,7 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
   .group { padding-top: 26px; margin-top: 26px; border-top-width: 2px; gap: 14px; }
   .gh { font-size: 17px; }
   .chips { gap: 10px; }
-  .hint, .note, .days-text small, .stat small, .lesson small, .orderno span, .pay-qr figcaption, .need-msg, .eduba-name small { font-size: 14px; }
+  .hint, .note, .days-text small, .stat small, .lesson small, .orderno span, .pay-qr figcaption, .need-msg { font-size: 14px; }
   .hint { margin-top: -6px; }
 }
 </style>
@@ -380,23 +345,16 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
             <input type="text" id="f-name" maxlength="40" placeholder="مثال: أحمد">
           </div>
           <div class="field">
+            <label class="l" for="f-phone">رقم الواتساب مالتك</label>
+            <input type="tel" id="f-phone" maxlength="20" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxxx" style="text-align:right">
+          </div>
+          <div class="field">
             <label class="l" for="f-page">اسم صفحتك (البيج)</label>
-            <input type="text" id="f-page" maxlength="80" placeholder="مثال: معرض الأمين للسيارات">
+            <input type="text" id="f-page" maxlength="80">
           </div>
-          <div class="field full">
-            <label class="l" for="f-type">نوع النشاط</label>
-            <input type="text" id="f-type" maxlength="60" placeholder="مثال: محل تجاري أو مطعم">
-          </div>
-          <div class="field full">
+          <div class="field">
             <label class="l" for="f-link">رابط الصفحة أو المنشور المراد ترويجه <span class="optional">(اختياري)</span></label>
             <input type="text" id="f-link" maxlength="300" inputmode="url" dir="ltr" placeholder="https://">
-          </div>
-          <div class="field full" role="group" aria-labelledby="refLabel">
-            <span class="l" id="refLabel">منو نصحك بينا؟ <span class="optional">(اختياري)</span></span>
-            <div class="pair">
-              <input type="text" id="f-ref" maxlength="40" placeholder="اسم الشخص" aria-label="اسم الشخص اللي نصحك">
-              <input type="text" id="f-code" maxlength="20" dir="ltr" placeholder="كود الخصم" aria-label="كود الخصم">
-            </div>
           </div>
         </div>
       </section>
@@ -470,7 +428,7 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
 
       <section class="card">
         <h2><span class="num">4</span>رسالتك على واتساب</h2>
-        <p class="orderno">رقم طلبك <b id="orderNo"></b> <span>احتفظ بيه للمراجعة</span></p>
+        <p class="orderno" id="orderRow" hidden>رقم طلبك <b id="orderNo"></b> <span>احتفظ بيه للمراجعة</span></p>
         <div class="msg" id="msg"></div>
         <button class="btn small" type="button" id="copy">نسخ الرسالة</button>
         <div class="group pay" role="group" aria-labelledby="payLabel">
@@ -488,7 +446,7 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
               <figcaption>امسح الباركود من تطبيق سوبر كي</figcaption>
             </figure>
             <p class="pay-safe">هذا الرقم الوحيد لاستلام الدفع، وأي رقم ثاني مو تابع إلنا.</p>
-            <p class="pay-note">اكتب رقم طلبك <b id="payOrder" dir="ltr"></b> بملاحظة التحويل، وابعث صورة الوصل بنفس محادثة الواتساب.</p>
+            <p class="pay-note">اكتب رقم طلبك <b id="payOrder" dir="auto"></b> بملاحظة التحويل، وابعث صورة الوصل بنفس محادثة الواتساب.</p>
           </div>
         </div>
         <div class="req-row consent">
@@ -507,10 +465,6 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
       <div class="bar">
         <p class="remain" id="remain">كمّل الخطوات حتى يتفعّل الإرسال، باقي <b id="remainN"></b></p>
         <div class="status" id="status" role="status"></div>
-        <button type="button" class="eduba-tip" id="edubaTip" hidden>تحتاج مساعدة؟ اسأل إدّوبّا</button>
-        <button type="button" class="eduba-bar" id="edubaBar" aria-haspopup="dialog" aria-controls="eduba" aria-label="اسأل إدّوبّا">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="5" class="tab"/><path d="M11 12l4 2-4 2z M17 12l4 2-4 2z M14 19l4 2-4 2z" class="wedge"/></svg>
-        </button>
         <a class="btn primary" id="send" href="#order" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a>
       </div>
     </form>
@@ -584,29 +538,12 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
     <a class="btn" id="mapBtn" href="#info" target="_blank" rel="noopener" hidden>موقع المكتب على خرائط جوجل</a>
   </section>
 
-  <button type="button" class="eduba-fab" id="edubaFab" hidden aria-haspopup="dialog" aria-controls="eduba" aria-label="اسأل إدّوبّا">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="5" class="tab"/><path d="M11 12l4 2-4 2z M17 12l4 2-4 2z M14 19l4 2-4 2z" class="wedge"/></svg>
-  </button>
-  <div class="eduba" id="eduba" role="dialog" aria-modal="false" aria-labelledby="edubaTitle" hidden>
-    <div class="eduba-head">
-      <button type="button" class="eduba-icon" id="edubaBack" aria-label="رجوع للأسئلة" hidden>&rarr;</button>
-      <div class="eduba-name">
-        <strong id="edubaTitle">إدّوبّا</strong>
-        <small>مساعدك بالطلب. اختار سؤالك.</small>
-      </div>
-      <button type="button" class="eduba-icon" id="edubaClose" aria-label="سد إدّوبّا">&times;</button>
-    </div>
-    <div class="eduba-body" id="edubaBody"></div>
-    <div class="eduba-foot">
-      <a class="btn small" id="edubaWa" href="#order" target="_blank" rel="noopener">ما لكيت جوابي، كلمنا واتساب</a>
-    </div>
-  </div>
 
   <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmTitle" hidden>
     <div class="vm-card">
       <div class="vm-head">
         <strong id="vmTitle"></strong>
-        <button type="button" class="eduba-icon" id="vmClose" aria-label="سد الشرح">&times;</button>
+        <button type="button" class="icon-btn" id="vmClose" aria-label="سد الشرح">&times;</button>
       </div>
       <div class="vm-body">
         <video id="vmVideo" controls playsinline preload="none" hidden></video>
@@ -631,6 +568,7 @@ const CONFIG = {
   tagline: "منذ 2012",
   whatsapp: "9647809955555",        // واتساب المكتب: طلبات الترويج
   creativeWhatsapp: "9647813977970", // واتساب قسم التصوير والتصميم
+  storeUrl: "https://script.google.com/macros/s/AKfycbzqVDPHW5rrLLxrRsusCs_13s1N8rHXN1eMM4S1-H0ki04hZfCkwRPkCDWY1hkhEVBJag/exec", // رابط مخزن الطلبات (Google Apps Script). فارغ = رقم مؤقت بدون تسجيل
   instagram: "",     // رابط انستغرام (اختياري)
   adminAccount: "Ihab Isam",  // اسم حساب المكتب اللي يضيفه الزبون كمعلن
   works: [],         // أعمالك: [{ title: "...", url: "https://..." }]
@@ -754,11 +692,14 @@ const CONFIG = {
     } else kindBox.insertBefore(wrap, $("#f-prev"));
   });
 
-  /* رقم الطلب: اليوم والشهر + 3 أرقام عشوائية، مثال 1511-482 */
-  var now = new Date();
-  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  var orderNo = pad(now.getDate()) + pad(now.getMonth() + 1) + "-" + String(100 + Math.floor(Math.random() * 900));
-  $("#orderNo").textContent = orderNo;
+  /* رقم الطلب: تسلسلي من مخزن الطلبات (IH-101)، وإذا المخزن ما رد خلال 6 ثواني رقم مؤقت (IH-T7K2) */
+  var orderNo = "";
+  var NO_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function tempNo() { var t = "IH-T"; for (var i = 0; i < 3; i++) t += NO_CHARS.charAt(Math.floor(Math.random() * NO_CHARS.length)); return t; }
+  function showOrderNo() {
+    $("#orderNo").textContent = orderNo; $("#orderRow").hidden = !orderNo;
+    $("#payOrder").textContent = orderNo || "اللي يطلعلك بعد الإرسال";
+  }
 
   var payBox = $("#pays");
   CONFIG.payments.forEach(function (pm, i) {
@@ -768,7 +709,7 @@ const CONFIG = {
     payBox.appendChild(wrap);
   });
   $("#payName").textContent = CONFIG.payName;
-  $("#payOrder").textContent = orderNo;
+  showOrderNo();
   $("#payCopy").addEventListener("click", function () {
     var btn = this, num = $("#payNum").textContent;
     var done = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = "نسخ"; }, 2000); };
@@ -818,10 +759,10 @@ const CONFIG = {
 
   var creativeOn = false, creativeEl = $("#creative");
   function creativeText(d) {
-    var lines = ["السلام عليكم، ما عندي إعلان جاهز وأحتاج تصوير أو تصميم.", "رقم الطلب: " + ltr(orderNo)];
+    var lines = ["السلام عليكم، ما عندي إعلان جاهز وأحتاج تصوير أو تصميم."];
     if (d.name) lines.push("الاسم: " + d.name);
+    if (phoneOk(d)) lines.push("رقم الواتساب: " + ltr(d.phone));
     if (d.page) lines.push("الصفحة: " + d.page);
-    if (d.type) lines.push("النشاط: " + d.type);
     if (d.link && linkOk(d)) lines.push("الرابط: " + d.link);
     if (d.pkg) lines.push("باقة الترويج: " + priceText(d.pkg) + " دينار، " + daysText(d.days));
     return lines.join("\n");
@@ -879,28 +820,27 @@ const CONFIG = {
     var goals = [(form.querySelector('input[name="goal"]:checked') || {}).value || ""].filter(Boolean);
     return {
       pay: (function () { var r = form.querySelector('input[name="pay"]:checked'); return r ? CONFIG.payments[Number(r.value)] : null; })(),
-      kind: (form.querySelector('input[name="kind"]:checked') || {}).value || "", ref: val("#f-ref"), code: val("#f-code"), prev: val("#f-prev"),
-      pkg: r ? CONFIG.packages[Number(r.value)] : null, days: chosenDays(r ? CONFIG.packages[Number(r.value)] : null), name: val("#f-name"), page: val("#f-page"), type: val("#f-type"),
+      kind: (form.querySelector('input[name="kind"]:checked') || {}).value || "", prev: val("#f-prev"),
+      pkg: r ? CONFIG.packages[Number(r.value)] : null, days: chosenDays(r ? CONFIG.packages[Number(r.value)] : null), name: val("#f-name"), phone: normPhone(val("#f-phone")), phoneRaw: val("#f-phone"), page: val("#f-page"),
       link: normLink(val("#f-link")), linkRaw: val("#f-link"), region: region(), goals: goals.join("، "), audience: audience(),
       creative: creativeOn, added: $("#f-added").checked, consent: $("#f-consent").checked, notes: val("#f-notes")
     };
   }
 
   function build(d) {
-    var lines = ["السلام عليكم، أريد ترويج إعلان:", "رقم الطلب: " + ltr(orderNo)];
+    var lines = ["السلام عليكم، أريد ترويج إعلان:"];
+    if (orderNo) lines.push("رقم الطلب: " + ltr(orderNo));
     if (d.kind) lines.push("نوع الطلب: " + d.kind);
     if (d.kind === CONFIG.kinds[1] && d.prev) lines.push("رقم الطلب السابق: " + ltr(d.prev));
     if (d.pkg) lines.push("الباقة: " + priceText(d.pkg) + " دينار، " + daysText(d.days) + (d.days < d.pkg.days ? " (بدل " + daysText(d.pkg.days) + ")" : ""));
     if (d.name) lines.push("الاسم: " + d.name);
+    if (phoneOk(d)) lines.push("رقم الواتساب: " + ltr(d.phone));
     if (d.page) lines.push("الصفحة: " + d.page);
-    if (d.type) lines.push("النشاط: " + d.type);
     if (d.link && linkOk(d)) lines.push("الرابط: " + d.link);
     if (d.region) lines.push("المنطقة: " + d.region);
     if (d.goals) lines.push("الهدف: " + d.goals);
     if (d.audience) lines.push("الجمهور: " + d.audience);
     if (d.creative) lines.push("أحتاج تصوير أو تصميم للإعلان");
-    if (d.ref) lines.push("نصحني بيكم: " + d.ref);
-    if (d.code) lines.push("كود الخصم: " + d.code);
     if (d.pay) lines.push("طريقة الدفع: " + d.pay.label);
     if (d.added) lines.push("أضفت حسابكم معلن: نعم");
     if (d.notes) lines.push("ملاحظات: " + d.notes);
@@ -910,11 +850,22 @@ const CONFIG = {
   var LINK_RE = /^https?:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com|fb\.me|fb\.watch|instagram\.com|instagr\.am|m\.me)(\/[^\s]*)?$/i;
   function normLink(v) { if (!v) return ""; if (!/^https?:\/\//i.test(v)) v = "https://" + v; return v; }
   function linkOk(d) { return !d.linkRaw || LINK_RE.test(d.link); }
+  function normPhone(v) {
+    if (!v) return "";
+    v = v.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+         .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+         .replace(/[^\d]/g, "");
+    if (v.indexOf("00964") === 0) v = "0" + v.slice(5);
+    else if (v.indexOf("964") === 0) v = "0" + v.slice(3);
+    else if (v.length === 10 && v.charAt(0) === "7") v = "0" + v;
+    return v;
+  }
+  function phoneOk(d) { return /^07\d{9}$/.test(d.phone || ""); }
   var REQ = [
     { label: "الباقة", ok: function (d) { return !!d.pkg; }, el: "#dd" },
     { label: "الاسم", ok: function (d) { return !!d.name; }, el: "#f-name" },
+    { label: "رقم الواتساب", ok: phoneOk, el: "#f-phone", msg: "اكتب رقم عراقي صحيح يبدي بـ 07 ويتكون من 11 رقم" },
     { label: "اسم الصفحة", ok: function (d) { return !!d.page; }, el: "#f-page" },
-    { label: "نوع النشاط", ok: function (d) { return !!d.type; }, el: "#f-type" },
     { label: "رابط صحيح", ok: linkOk, el: "#f-link", msg: "الرابط لازم يكون من فيسبوك أو انستغرام، أو خليه فارغ" },
     { label: "الهدف من الإعلان", ok: function (d) { return !!d.goals; }, el: "#goals" },
     { label: "إضافة حسابنا معلن على صفحتك", ok: function (d) { return d.added; }, el: ".req-row" },
@@ -986,16 +937,64 @@ const CONFIG = {
   form.addEventListener("change", refresh);
   form.addEventListener("submit", function (e) { e.preventDefault(); });
 
+  /* مخزن الطلبات: يسجل الطلب وياخذ رقم تسلسلي. إذا ما رد خلال 6 ثواني يكمل برقم مؤقت حتى الزبون ما يعلك */
+  function payload(d, tmp) {
+    return {
+      type: "order", tmp: tmp, kind: d.kind, prev: d.kind === CONFIG.kinds[1] ? d.prev : "",
+      price: d.pkg ? d.pkg.price : 0, pkgDays: d.pkg ? d.pkg.days : 0, days: d.days || 0,
+      name: d.name, phone: d.phone, page: d.page, link: (d.link && linkOk(d)) ? d.link : "",
+      region: d.region, goal: d.goals, audience: d.audience, creative: !!d.creative,
+      pay: d.pay ? d.pay.label : "", notes: d.notes
+    };
+  }
+  function register(d, cb) {
+    var tmp = tempNo(), done = false;
+    var finish = function (no) { if (done) return; done = true; clearTimeout(timer); cb(no); };
+    var timer = setTimeout(function () { finish(tmp); }, 6000);
+    if (!CONFIG.storeUrl || !window.fetch) { finish(tmp); return; }
+    try {
+      fetch(CONFIG.storeUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload(d, tmp)) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { finish(j && j.ok && /^IH-\d{1,7}$/.test(String(j.no)) ? String(j.no) : tmp); })
+        .catch(function () { finish(tmp); });
+    } catch (err) { finish(tmp); }
+  }
+  function openWa(win) {
+    var url = "https://wa.me/" + digits() + "?text=" + encodeURIComponent(build(data()));
+    if (win && !win.closed) { try { win.opener = null; win.location.href = url; return; } catch (err) {} }
+    window.location.href = url;
+  }
+
   var sending = false;
   send.addEventListener("click", function (e) {
-    if (sending) { e.preventDefault(); return; }
+    e.preventDefault();
+    if (sending) return;
     var mr = missingReq(data());
-    if (mr.length) { e.preventDefault(); statusEl.textContent = ""; markNeed(mr[0]); return; }
-    if (!digits()) { e.preventDefault(); statusEl.textContent = "رقم الواتساب غير مضبوط في الصفحة بعد. انسخ الرسالة وأرسلها يدوياً."; return; }
-    statusEl.textContent = "إذا انفتح واتساب، اضغط إرسال هناك.";
+    if (mr.length) { statusEl.textContent = ""; markNeed(mr[0]); return; }
+    if (!digits()) { statusEl.textContent = "رقم الواتساب غير مضبوط في الصفحة بعد. انسخ الرسالة وأرسلها يدوياً."; return; }
     sending = true; send.classList.add("locked");
-    setTimeout(function () { sending = false; statusEl.textContent = ""; refresh(); }, 5000);
+    var release = function () { setTimeout(function () { sending = false; refresh(); }, 5000); };
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var win = null;
+    if (orderNo) {
+      statusEl.textContent = "إذا انفتح واتساب، اضغط إرسال هناك.";
+      openWa(coarse ? null : window.open("", "_blank")); release(); return;
+    }
+    if (!coarse) { try { win = window.open("", "_blank"); } catch (err) { win = null; } }
+    statusEl.textContent = "جاري تسجيل طلبك...";
+    register(data(), function (no) {
+      orderNo = no; showOrderNo(); refresh();
+      statusEl.textContent = "رقم طلبك " + no + ". إذا انفتح واتساب، اضغط إرسال هناك.";
+      openWa(win); release();
+    });
   });
+
+  /* عداد الزوار: زيارة وحدة لكل جلسة */
+  (function () {
+    if (!CONFIG.storeUrl || !window.fetch) return;
+    try { if (sessionStorage.getItem("ihVisit")) return; sessionStorage.setItem("ihVisit", "1"); } catch (err) {}
+    try { fetch(CONFIG.storeUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "visit" }) }).catch(function () {}); } catch (err) {}
+  })();
 
   $("#copy").addEventListener("click", function () {
     var text = build(data());
@@ -1048,79 +1047,6 @@ const CONFIG = {
     }
   });
 
-  /* ===== إدّوبّا: أجوبة جاهزة (النسخة الأولى، بدون ذكاء اصطناعي) ===== */
-  var fab = $("#edubaFab"), box = $("#eduba"), body = $("#edubaBody"), back = $("#edubaBack"), tip = $("#edubaTip");
-  var waNum = digits();
-  $("#edubaWa").href = waNum ? "https://wa.me/" + waNum + "?text=" + encodeURIComponent("السلام عليكم، عندي سؤال عن الترويج") : "#order";
-
-  function cloneList(sel) { var n = document.querySelector(sel); return n ? n.cloneNode(true) : el("p", "", ""); }
-  function para(t) { return el("p", "", t); }
-
-  var first = CONFIG.packages[0], last = CONFIG.packages[CONFIG.packages.length - 1];
-  var QA = [
-    { q: "شنو الفرق بين الباقات؟", a: function () {
-        return [para("كل ما يزيد المبلغ، تطول مدة الإعلان ويزيد الظهور التقديري. أصغر باقة " + priceText(first) + " دينار لمدة " + daysText(first.days) +
-          "، وأكبر باقة " + priceText(last) + " دينار لمدة " + daysText(last.days) + "."),
-          para("افتح قائمة \"اختر الباقة\" وتشوف كل باقة بمبلغها وأيامها وظهورها جنب بعض.")]; },
-      action: { label: "افتح قائمة الباقات", run: function () { closeBox(); ddBtn.scrollIntoView({ block: "center" }); openDd(true); } } },
-    { q: "شلون أضيفكم معلنين على صفحتي؟", a: function () { return [cloneList("#guide-page ol")]; },
-      action: { label: "شاهد الفيديو", run: function () { closeBox(); openLesson("add"); } } },
-    { q: "شلون أربط واتساب الأعمال بصفحتي؟", a: function () { return [cloneList("#guide-wa ol")]; } },
-    { q: "شنو الإعلان اللي ترفضه ميتا؟", a: function () { return [cloneList("#policy ul")]; } },
-    { q: "شلون أدفع؟", a: function () {
-        var out = [para("الدفع يكون بعد ما نأكد طلبك على واتساب، مو قبل.")];
-        var ul = el("ul");
-        CONFIG.payments.forEach(function (pm) { ul.appendChild(el("li", "", pm.label + ": " + pm.number)); });
-        out.push(ul, para("باسم " + CONFIG.payName + ". اكتب رقم طلبك بملاحظة التحويل، وابعث صورة الوصل بنفس محادثة الواتساب."), para("هذي الأرقام الوحيدة لاستلام الدفع، وأي رقم ثاني مو تابع إلنا."));
-        return out; },
-      action: { label: "افتح طرق الدفع", run: function () { closeBox(); $("#payLabel").scrollIntoView({ block: "center" }); } } },
-    { q: "ما عندي إعلان جاهز، شسوي؟", a: function () {
-        return [para("بمربع \"تفاصيل الترويج\" اضغط علامة \"ما عندي إعلان جاهز، أحتاج تصوير أو تصميم\"، وينفتح لك واتساب قسم التصوير مباشرة، وتكمل طلب الترويج عادي.")]; } }
-  ].concat(CONFIG.faq.map(function (f) { return { q: f.q, a: function () { return [para(f.a)]; } }; }));
-
-  function showList() {
-    body.textContent = ""; back.hidden = true;
-    QA.forEach(function (item, i) {
-      var b = el("button", "eduba-q", item.q); b.type = "button";
-      b.addEventListener("click", function () { showAnswer(i); });
-      body.appendChild(b);
-    });
-  }
-  function showAnswer(i) {
-    var item = QA[i];
-    body.textContent = ""; back.hidden = false;
-    var wrap = el("div", "eduba-a");
-    wrap.appendChild(el("h3", "", item.q));
-    item.a().forEach(function (n) { wrap.appendChild(n); });
-    if (item.action) {
-      var b = el("button", "btn small", item.action.label); b.type = "button";
-      b.addEventListener("click", item.action.run); wrap.appendChild(b);
-    }
-    body.appendChild(wrap); body.scrollTop = 0; back.focus({ preventScroll: true });
-  }
-  function openBox() { tip.hidden = true; showList(); box.hidden = false; fab.setAttribute("aria-expanded", "true"); barBtn.setAttribute("aria-expanded", "true"); $("#edubaClose").focus({ preventScroll: true }); }
-  function closeBox() { box.hidden = true; fab.setAttribute("aria-expanded", "false"); barBtn.setAttribute("aria-expanded", "false"); }
-  var barBtn = $("#edubaBar");
-  var lastOpener = barBtn;
-  function toggle(e) { lastOpener = e.currentTarget; if (box.hidden) openBox(); else closeBox(); }
-  fab.addEventListener("click", toggle);
-  barBtn.addEventListener("click", toggle);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) { fab.hidden = entries[0].isIntersecting; }).observe($(".bar"));
-  } else { fab.hidden = false; }
-  $("#edubaClose").addEventListener("click", function () { closeBox(); (lastOpener.hidden ? barBtn : lastOpener).focus({ preventScroll: true }); });
-  back.addEventListener("click", showList);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) { closeBox(); (lastOpener.hidden ? barBtn : lastOpener).focus({ preventScroll: true }); } });
-  tip.addEventListener("click", openBox);
-
-  /* يظهر مرة وحدة لما الزبون يعلك بالإرسال */
-  var tipShown = false;
-  send.addEventListener("click", function () {
-    if (!tipShown && missing(data()).length && box.hidden) {
-      tipShown = true; tip.hidden = false;
-      setTimeout(function () { tip.hidden = true; }, 6000);
-    }
-  });
 })();
 </script>
 </body>
