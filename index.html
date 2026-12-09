@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <title>طلب إعلان</title>
@@ -21,18 +23,7 @@
   --on-accent: #ffffff;
   --accent-soft: #fbe6e4;
   --font: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1218; --surface: #161c25; --ink: #eef1f5; --muted: #9aa5b4; --line: #2a3340;
-    --accent: #ff5a4e; --on-accent: #1c0b09; --accent-soft: #3a1d1b;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1218; --surface: #161c25; --ink: #eef1f5; --muted: #9aa5b4; --line: #2a3340;
-  --accent: #ff5a4e; --on-accent: #1c0b09; --accent-soft: #3a1d1b;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -62,10 +53,11 @@ button, input, select, textarea { font-family: inherit; }
 .hero { padding-block: 24px 24px; }
 .hero h1 { font-size: clamp(28px, 8vw, 46px); line-height: 1.4; }
 .hero h1 em { font-style: normal; color: var(--accent); }
-.lead { color: var(--muted); margin-top: 10px; font-size: 16px; line-height: 1.8; max-width: 34em; }
-.strip { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.strip li { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 600; line-height: 1.7; }
-.strip li::before { content: "✓ "; color: var(--accent); }
+.lead { color: var(--muted); margin-top: 10px; font-size: 16px; line-height: 1.8; max-width: 34em; text-wrap: balance; }
+.strip { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.strip li { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.6; }
+.strip svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.strip span span { display: block; }
 .works { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 .btn {
@@ -152,11 +144,13 @@ select.num-sel { width: 96px; min-height: 46px; padding-inline: 12px 8px; font-v
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pair input { min-width: 0; }
 .check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.7; min-height: 44px; padding-block: 8px; }
-.check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
+.check input { -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 2px 0 0; border: 1.5px solid #c3cad3; border-radius: 5px; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.check input::after, .creative .box::after { content: ""; width: 6px; height: 11px; border: solid #dde2e8; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.check input:checked, .creative[aria-checked="true"] .box { border-color: var(--ink); }
+.check input:checked::after, .creative[aria-checked="true"] .box::after { border-color: var(--ink); border-width: 0 2.5px 2.5px 0; }
+.check input:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 .creative { text-decoration: none; color: var(--ink); }
-.creative .box { flex: none; width: 22px; height: 22px; margin-top: 2px; border: 2px solid var(--muted); border-radius: 5px; display: grid; place-items: center; background: var(--surface); }
-.creative[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); }
-.creative[aria-checked="true"] .box::after { content: ""; width: 6px; height: 11px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.creative .box { flex: none; width: 22px; height: 22px; margin-top: 2px; border: 1.5px solid #c3cad3; border-radius: 5px; display: grid; place-items: center; background: transparent; }
 .hint { color: var(--muted); font-size: 13px; line-height: 1.7; margin: -8px 0 0 0; padding-inline-start: 32px; }
 .pay { margin-top: 16px; }
 .paybox { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); }
@@ -250,6 +244,8 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
   .card > h2 { font-size: 22px; }
   .hero { padding-block: 36px 32px; }
   .lead { font-size: 17px; }
+  .strip li { flex-direction: row; justify-content: center; gap: 8px; padding: 12px 10px; font-size: 14px; }
+  .strip span span { display: inline; }
   .top { padding-block: 32px 24px; }
 }
 @media (min-width: 560px) {
@@ -302,9 +298,9 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
       <h1>روّج إعلانك على <em>فيسبوك وانستغرام.</em></h1>
       <p class="lead">اختر الباقة، عبّي الطلب بدقيقة، ونكمل معك على واتساب.</p>
       <ul class="strip">
-        <li>ما نطلب كلمة السر</li>
-        <li>تشوف الإعلان قبل النشر</li>
-        <li>السعر مكتوب قبل الدفع</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><span>ما نطلب</span> <span>كلمة السر</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><span>تشوف الإعلان</span> <span>قبل النشر</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><span>السعر مكتوب</span> <span>قبل الدفع</span></span></li>
       </ul>
       <div class="works" id="works" hidden></div>
     </div>
@@ -490,11 +486,6 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
       <div class="results" id="results"></div>
     </section>
 
-    <section class="more" id="faqSec" hidden>
-      <h2>أسئلة شائعة</h2>
-      <div class="acc" id="faq"></div>
-    </section>
-
     <section class="more" id="lessons">
       <h2>فيديوهات تعليمية</h2>
       <div class="lessons">
@@ -511,6 +502,11 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
           <span class="lt"><b>سياسات ميتا: شنو يرفض الإعلان</b><small>ملخص قصير</small></span>
         </button>
       </div>
+    </section>
+
+    <section class="more" id="faqSec" hidden>
+      <h2>أسئلة شائعة</h2>
+      <div class="acc" id="faq"></div>
     </section>
 
     <div hidden>
@@ -1078,7 +1074,7 @@ const CONFIG = {
       if (IH.ready) return Promise.resolve();
       if (job) return job;
       job = new Promise(function (res, rej) {
-        var srcs = ["adp.js?v=3", "adp.js"], k = 0;
+        var srcs = ["adp.js?v=5", "adp.js"], k = 0;
         (function next() {
           var sc = document.createElement("script"); sc.src = srcs[k]; sc.async = true;
           function fail() { if (sc.parentNode) sc.parentNode.removeChild(sc); if (++k < srcs.length) next(); else { job = null; rej(); } }
