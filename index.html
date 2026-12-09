@@ -269,15 +269,6 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
   .hint { margin-top: -6px; }
 }
 
-/* ===== معاينة الإعلان ===== */
-.adp-open { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 16px; min-height: 68px; padding: 12px 14px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--accent-soft); color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
-.adp-open-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
-.adp-open-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.adp-open-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.adp-open-tx b { font-size: 16px; font-weight: 800; line-height: 1.5; }
-.adp-open-tx small { font-size: 13px; font-weight: 600; line-height: 1.6; color: var(--muted); }
-.adp-open-go { flex: none; font-size: 26px; font-weight: 800; line-height: 1; color: var(--accent); }
-.adp-seen { margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.6; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -401,12 +392,6 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
         <div class="group" role="group" aria-labelledby="goalLabel">
           <h3 class="gh" id="goalLabel">الهدف من الإعلان</h3>
           <div class="chips" id="goals"></div>
-        <button type="button" class="adp-open" id="adpOpen" aria-haspopup="dialog" aria-controls="adp">
-          <span class="adp-open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9.5 8.5l5 3-5 3z"/></svg></span>
-          <span class="adp-open-tx"><b>شوف إعلانك قبل لا تدفع</b><small>شكل إعلانك بكل أماكن ظهوره بفيسبوك وانستغرام</small></span>
-          <span class="adp-open-go" aria-hidden="true">‹</span>
-        </button>
-        <p class="adp-seen" id="adpSeen" hidden>✓ شفت معاينة إعلانك، وراح تنضاف لرسالة الطلب.</p>
         </div>
 
         <div class="group" role="group" aria-labelledby="genderLabel">
@@ -651,6 +636,14 @@ const CONFIG = {
     });
   }
 
+  /* ===== زر الرجوع بالموبايل: يسد النافذة أو القائمة المفتوحة بدل ما يطلع من الصفحة ===== */
+  var navOpen = null;
+  function navPush(closeFn) { navOpen = closeFn; try { history.pushState({ ihm: 1 }, ""); } catch (err) {} }
+  function navDone() { if (!navOpen) return; navOpen = null; if (history.state && history.state.ihm) history.back(); }
+  window.addEventListener("popstate", function () {
+    if (navOpen && !(history.state && history.state.ihm)) { var c = navOpen; navOpen = null; c(); }
+  });
+
   /* package dropdown */
   var ddBtn = $("#ddBtn"), ddPanel = $("#ddPanel"), ddList = $("#ddList"), ddLabel = $("#ddLabel");
   CONFIG.packages.forEach(function (p, i) {
@@ -664,6 +657,7 @@ const CONFIG = {
   });
 
   function openDd(open) {
+    if (open === ddPanel.hidden) { if (open) navPush(function () { openDd(false); }); else if (navOpen) navDone(); }
     ddPanel.hidden = !open;
     ddBtn.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) {
@@ -840,7 +834,6 @@ const CONFIG = {
     };
   }
 
-  var adState = { used: false, kind: "", text: "", issues: [], link: false };
   function build(d) {
     var lines = ["السلام عليكم، أريد ترويج إعلان:"];
     if (orderNo) lines.push("رقم الطلب: " + ltr(orderNo));
@@ -855,9 +848,6 @@ const CONFIG = {
     if (d.goals) lines.push("الهدف: " + d.goals);
     if (d.audience) lines.push("الجمهور: " + d.audience);
     if (d.creative) lines.push("أحتاج تصوير أو تصميم للإعلان");
-    if (adState.used) lines.push(adState.kind ? "شفت معاينة إعلاني بكل المواضع، وراح أرسل " + (adState.kind === "video" ? "الفيديو" : "الصورة") + " بهاي المحادثة" : "شفت معاينة منشوري");
-    if (adState.text) lines.push("نص الإعلان: " + (adState.text.length > 300 ? adState.text.slice(0, 300) + "…" : adState.text));
-    if (adState.issues.length) lines.push("تنبيهات فحص النص: " + adState.issues.join("، "));
     if (d.pay) lines.push("طريقة الدفع: " + d.pay.label);
     if (d.added) lines.push("أضفت حسابكم معلن: نعم");
     if (d.notes) lines.push("ملاحظات: " + d.notes);
@@ -1000,7 +990,7 @@ const CONFIG = {
     if (!coarse) { try { win = window.open("", "_blank"); } catch (err) { win = null; } }
     statusEl.textContent = "جاري تسجيل طلبك...";
     register(data(), function (no) {
-      orderNo = no; showOrderNo(); refresh();
+      orderNo = no; showOrderNo(); refresh(); dropDraft();
       statusEl.textContent = "رقم طلبك " + no + ". إذا انفتح واتساب، اضغط إرسال هناك.";
       openWa(win); release();
     });
@@ -1012,6 +1002,34 @@ const CONFIG = {
     try { if (sessionStorage.getItem("ihVisit")) return; sessionStorage.setItem("ihVisit", "1"); } catch (err) {}
     try { fetch(CONFIG.storeUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "visit" }) }).catch(function () {}); } catch (err) {}
   })();
+
+  /* ===== حفظ الطلب بصمت: إذا طلع الزبون بالغلط ورجع يلگى معلوماته. ينمسح لما يسد المتصفح، أو بعد 30 دقيقة بلا كتابة، أو بعد الإرسال ===== */
+  var DRAFT = "ihDraft", DRAFT_TTL = 30 * 60 * 1000, draftT = 0;
+  function draftFields() { return [].slice.call(form.querySelectorAll("input, select, textarea")).filter(function (x) { return x.id && x.type !== "file"; }); }
+  function saveDraft() {
+    clearTimeout(draftT);
+    draftT = setTimeout(function () {
+      var v = {};
+      draftFields().forEach(function (x) { v[x.id] = (x.type === "checkbox" || x.type === "radio") ? x.checked : x.value; });
+      try { sessionStorage.setItem(DRAFT, JSON.stringify({ t: Date.now(), v: v, days: daysVal, creative: creativeOn })); } catch (err) {}
+    }, 250);
+  }
+  function dropDraft() { clearTimeout(draftT); try { sessionStorage.removeItem(DRAFT); } catch (err) {} }
+  (function () {
+    var d = null;
+    try { d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); } catch (err) {}
+    if (!d || !d.v || Date.now() - d.t > DRAFT_TTL) { dropDraft(); return; }
+    draftFields().forEach(function (x) {
+      if (!(x.id in d.v)) return;
+      if (x.type === "checkbox" || x.type === "radio") x.checked = !!d.v[x.id]; else x.value = d.v[x.id];
+    });
+    var r = form.querySelector('input[name="pkg"]:checked');
+    if (r) { daysFor = CONFIG.packages[Number(r.value)]; daysVal = Number(d.days) || daysFor.days; }
+    if (d.creative) { creativeOn = true; creativeEl.setAttribute("aria-checked", "true"); }
+  })();
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+  ["daysMinus", "daysPlus", "creative"].forEach(function (id) { $("#" + id).addEventListener("click", saveDraft); });
 
   $("#copy").addEventListener("click", function () {
     var text = build(data());
@@ -1038,14 +1056,16 @@ const CONFIG = {
     var st = $("#vmSteps"); st.textContent = "";
     var src = document.querySelector(L.steps);
     if (src) Array.prototype.forEach.call(src.children, function (c) { st.appendChild(c.cloneNode(true)); });
+    if (vm.hidden) navPush(shutLesson);
     vm.hidden = false; document.body.classList.add("locked");
     $("#vmClose").focus({ preventScroll: true });
   }
-  function closeLesson() {
+  function shutLesson() {
     if (vm.hidden) return;
     vmVideo.pause(); vm.hidden = true; document.body.classList.remove("locked");
     if (vmOpener && vmOpener.focus) vmOpener.focus({ preventScroll: true });
   }
+  function closeLesson() { if (vm.hidden) return; shutLesson(); navDone(); }
   document.querySelectorAll("[data-lesson]").forEach(function (b) {
     b.addEventListener("click", function () { openLesson(b.getAttribute("data-lesson")); });
   });
@@ -1063,49 +1083,6 @@ const CONFIG = {
       else if (!vm.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
     }
   });
-
-
-  /* ===== معاينة الإعلان: ملف adp.js ينحمل لما الزبون يقترب من الزر، أو أول ما يضغطه ===== */
-  window.IHADP = { $: $, val: val, data: data, refresh: refresh, clean: clean, normLink: normLink, LINK_RE: LINK_RE, ltr: ltr, adState: adState, storeUrl: CONFIG.storeUrl };
-  (function () {
-    var btn = $("#adpOpen"); if (!btn) return;
-    var IH = window.IHADP, job = null, waiting = false, tx = btn.querySelector(".adp-open-tx small"), tx0 = tx ? tx.textContent : "";
-    function load() {
-      if (IH.ready) return Promise.resolve();
-      if (job) return job;
-      job = new Promise(function (res, rej) {
-        var srcs = ["adp.js?v=5", "adp.js"], k = 0;
-        (function next() {
-          var sc = document.createElement("script"); sc.src = srcs[k]; sc.async = true;
-          function fail() { if (sc.parentNode) sc.parentNode.removeChild(sc); if (++k < srcs.length) next(); else { job = null; rej(); } }
-          sc.onload = function () { if (IH.ready) res(); else fail(); };
-          sc.onerror = fail;
-          document.head.appendChild(sc);
-        })();
-      });
-      return job;
-    }
-    function idle() { load().then(null, function () {}); }
-    btn.addEventListener("click", function () {
-      if (IH.ready) { IH.open(); return; }
-      if (waiting) return;
-      waiting = true; btn.setAttribute("aria-busy", "true"); if (tx) tx.textContent = "جاري التحميل…";
-      load().then(function () {
-        waiting = false; btn.removeAttribute("aria-busy"); if (tx) tx.textContent = tx0; IH.open();
-      }, function () {
-        waiting = false; btn.removeAttribute("aria-busy"); if (tx) tx.textContent = "ما انفتحت المعاينة، تأكد من الإنترنت واضغط مرة ثانية.";
-      });
-    });
-    function warm() {
-      if (!("IntersectionObserver" in window)) { idle(); return; }
-      var io = new IntersectionObserver(function (es) {
-        for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { io.disconnect(); idle(); return; }
-      }, { rootMargin: "700px 0px" });
-      io.observe(btn);
-    }
-    if (document.readyState === "complete") setTimeout(warm, 1200);
-    else window.addEventListener("load", function () { setTimeout(warm, 1200); });
-  })();
 })();
 </script>
 </body>
