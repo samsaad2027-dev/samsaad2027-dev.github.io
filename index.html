@@ -350,7 +350,7 @@ footer { margin-top: 32px; border-top: 1.5px solid var(--line); padding-block: 2
             <input type="text" id="f-page" maxlength="80">
           </div>
           <div class="field">
-            <label class="l" for="f-link">رابط الصفحة أو المنشور المراد ترويجه <span class="optional">(اختياري)</span></label>
+            <label class="l" for="f-link">رابط الصفحة أو المنشور المراد ترويجه</label>
             <input type="text" id="f-link" maxlength="300" inputmode="url" dir="ltr" placeholder="https://">
           </div>
         </div>
@@ -835,7 +835,7 @@ const CONFIG = {
   }
 
   function build(d) {
-    var lines = ["السلام عليكم، أريد ترويج إعلان:"];
+    var lines = ["السلام عليكم، أريد إعلان ممول:"];
     if (orderNo) lines.push("رقم الطلب: " + ltr(orderNo));
     if (d.kind) lines.push("نوع الطلب: " + d.kind);
     if (d.kind === CONFIG.kinds[1] && d.prev) lines.push("رقم الطلب السابق: " + ltr(d.prev));
@@ -855,8 +855,8 @@ const CONFIG = {
   }
 
   var LINK_RE = /^https?:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com|fb\.me|fb\.watch|instagram\.com|instagr\.am|m\.me)(\/[^\s]*)?$/i;
-  function normLink(v) { if (!v) return ""; if (!/^https?:\/\//i.test(v)) v = "https://" + v; return v; }
-  function linkOk(d) { return !d.linkRaw || LINK_RE.test(d.link); }
+  function normLink(v) { if (!v) return ""; var m = v.match(/https?:\/\/\S+/i); if (m) v = m[0]; else v = v.replace(/\s+/g, ""); if (!/^https?:\/\//i.test(v)) v = "https://" + v; return v; }
+  function linkOk(d) { return !!d.linkRaw && LINK_RE.test(d.link); }
   function normPhone(v) {
     if (!v) return "";
     v = v.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
@@ -873,7 +873,7 @@ const CONFIG = {
     { label: "الاسم", ok: function (d) { return !!d.name; }, el: "#f-name" },
     { label: "رقم الواتساب", ok: phoneOk, el: "#f-phone", msg: "اكتب رقم عراقي صحيح يبدي بـ 07 ويتكون من 11 رقم" },
     { label: "اسم الصفحة", ok: function (d) { return !!d.page; }, el: "#f-page" },
-    { label: "رابط صحيح", ok: linkOk, el: "#f-link", msg: "الرابط لازم يكون من فيسبوك أو انستغرام، أو خليه فارغ" },
+    { label: "رابط الصفحة أو المنشور", ok: linkOk, el: "#f-link", msg: "الصق رابط صفحتك أو منشورك من فيسبوك أو انستغرام" },
     { label: "الهدف من الإعلان", ok: function (d) { return !!d.goals; }, el: "#goals" },
     { label: "إضافة حسابنا معلن على صفحتك", ok: function (d) { return d.added; }, el: ".req-row" },
     { label: "الموافقة على سياسات ميتا", ok: function (d) { return d.consent; }, el: "label[for=f-consent]" }
